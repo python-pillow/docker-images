@@ -18,7 +18,7 @@ RUN apt-get -qq update \
     libwebp-dev \
     meson \
     nasm \
-    python3.12-dbg \
+    python3.12 \
     python3-dev \
     python3-numpy \
     python3-setuptools \
@@ -40,7 +40,7 @@ RUN useradd --uid 1001 pillow \
 ARG PIP_DISABLE_PIP_VERSION_CHECK=1
 ARG PIP_NO_CACHE_DIR=1
 
-RUN virtualenv -p /usr/bin/python3.12-dbg --system-site-packages /vpy3 \
+RUN virtualenv -p /usr/bin/python3.12 --system-site-packages /vpy3 \
     && /vpy3/bin/pip install --upgrade pip \
     && /vpy3/bin/pip install olefile pytest pytest-cov pytest-split pytest-timeout pytest-valgrind \
     && chown -R pillow:pillow /vpy3
