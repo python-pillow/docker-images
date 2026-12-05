@@ -123,7 +123,7 @@ jobs:
   # The valgrind suite is slow, so build its image once, test it across
   # parallel split jobs, and push only after every split has passed.
   build-valgrind:
-    name: ubuntu-24.04-noble-amd64-valgrind build
+    name: ubuntu-26.04-resolute-amd64-valgrind build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -138,7 +138,7 @@ jobs:
 
       - name: Build image
         run: |
-          cd ubuntu-24.04-noble-amd64-valgrind && make update
+          cd ubuntu-26.04-resolute-amd64-valgrind && make update
           if [[ -n "$DOCKER_USERNAME" ]]; then
             echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
           fi
@@ -148,17 +148,17 @@ jobs:
           DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Save image
-        run: make -C ubuntu-24.04-noble-amd64-valgrind save BRANCH=main
+        run: make -C ubuntu-26.04-resolute-amd64-valgrind save BRANCH=main
 
       - name: Upload image
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: ubuntu-24.04-noble-amd64-valgrind
-          path: ubuntu-24.04-noble-amd64-valgrind/image.tar
+          name: ubuntu-26.04-resolute-amd64-valgrind
+          path: ubuntu-26.04-resolute-amd64-valgrind/image.tar
           retention-days: 1
 
   test-valgrind:
-    name: ubuntu-24.04-noble-amd64-valgrind ${{ matrix.split }}
+    name: ubuntu-26.04-resolute-amd64-valgrind ${{ matrix.split }}
     needs: build-valgrind
     runs-on: ubuntu-latest
     strategy:
@@ -174,7 +174,7 @@ jobs:
       - name: Download image
         uses: actions/download-artifact@v8.0.2
         with:
-          name: ubuntu-24.04-noble-amd64-valgrind
+          name: ubuntu-26.04-resolute-amd64-valgrind
 
       - name: Prepare test
         run: |
@@ -193,14 +193,14 @@ jobs:
 
       - name: Test image
         run: |
-          cd ubuntu-24.04-noble-amd64-valgrind
+          cd ubuntu-26.04-resolute-amd64-valgrind
           make test BRANCH=main
         env:
           SPLIT_INDEX: ${{ matrix.split }}
           SPLIT_COUNT: ${{ strategy.job-total }}
 
   push-valgrind:
-    name: Push ubuntu-24.04-noble-amd64-valgrind
+    name: Push ubuntu-26.04-resolute-amd64-valgrind
     needs: test-valgrind
     runs-on: ubuntu-latest
     if: "github.event_name == 'push'
@@ -213,7 +213,7 @@ jobs:
       - name: Download image
         uses: actions/download-artifact@v8.0.2
         with:
-          name: ubuntu-24.04-noble-amd64-valgrind
+          name: ubuntu-26.04-resolute-amd64-valgrind
 
       - name: Load image
         id: build
@@ -232,7 +232,7 @@ jobs:
 
       - name: Push image
         if: "steps.build.outputs.logged_in == 'true'"
-        run: make push-ubuntu-24.04-noble-amd64-valgrind BRANCH=main
+        run: make push-ubuntu-26.04-resolute-amd64-valgrind BRANCH=main
         env:
           DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
 
