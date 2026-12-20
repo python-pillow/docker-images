@@ -133,7 +133,7 @@ jobs:
 
       - name: Prepare build
         run: |
-          git submodule update --remote Pillow
+          git submodule update --remote --init --recursive Pillow
           cd Pillow && git checkout main
 
       - name: Build image
