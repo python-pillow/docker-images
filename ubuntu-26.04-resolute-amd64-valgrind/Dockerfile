@@ -45,6 +45,8 @@ COPY test.sh python.supp .test_durations /depends/
 
 # Build Pillow with its bundled Raqm against the wheel's HarfBuzz and FreeType.
 ENV PIP_CONFIG_SETTINGS=raqm=vendor
+# Avoid exhausting VEX temporary storage when decoding AVIF with dav1d.
+ENV VALGRIND_OPTS="--vex-guest-max-insns=40"
 ENV FORCE_COLOR=1
 
 USER 1001
