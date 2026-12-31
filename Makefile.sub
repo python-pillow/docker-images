@@ -8,6 +8,7 @@ TEST_IMAGE := $(if $(DOCKER_USERNAME), $(DOCKER_USERNAME)/$(TARGET):$(BRANCH), p
 .PHONY: build
 build:
 	cp -r ../Pillow/depends .
+	cp -r ../Pillow/patches .
 	cp test.sh depends
 	docker build -t $(IMAGENAME):$(BRANCH) $(DOCKER_ARGS) .
 
@@ -29,7 +30,7 @@ pull:
 
 .PHONY: clean
 clean:
-	rm -r depends
+	rm -r depends patches
 
 .PHONY: shell
 shell:

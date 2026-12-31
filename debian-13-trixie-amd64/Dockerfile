@@ -81,6 +81,7 @@ RUN virtualenv -p /usr/bin/python3.13 --system-site-packages /vpy3 \
     && chown -R pillow:pillow /vpy3
 
 COPY depends /depends
+COPY patches /patches
 RUN cd /depends && ./install_imagequant.sh && ./install_libavif.sh && ./install_raqm.sh
 
 ENV FORCE_COLOR=1
