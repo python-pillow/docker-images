@@ -45,6 +45,7 @@ RUN bash -c "python3.12 -m pip install virtualenv \
     && chown -R pillow:pillow /vpy3"
 
 COPY depends /depends
+COPY patches /patches
 RUN cd /depends \
     && ./install_imagequant.sh \
     && ./install_libavif.sh \

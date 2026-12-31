@@ -52,6 +52,7 @@ RUN bash -c "python3.11 -m pip install virtualenv \
     && chown -R pillow:pillow /vpy3"
 
 COPY depends /depends
+COPY patches /patches
 RUN ln -sf /usr/local/bin/python3.11 /usr/bin/python3
 RUN /usr/bin/python3 -m pip install --no-cache-dir meson
 RUN cd /depends \

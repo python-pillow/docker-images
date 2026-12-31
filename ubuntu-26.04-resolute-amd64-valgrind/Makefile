@@ -8,6 +8,7 @@ BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 .PHONY: build
 build:
 	cp -r ../Pillow/depends .
+	cp -r ../Pillow/patches .
 	cp test.sh depends
 	docker build -t $(IMAGENAME):$(BRANCH) .
 
@@ -29,7 +30,7 @@ save:
 
 .PHONY: clean
 clean:
-	rm -r depends
+	rm -r depends patches
 
 .PHONY: shell
 shell:
